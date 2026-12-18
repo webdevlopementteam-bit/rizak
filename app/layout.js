@@ -26,9 +26,21 @@ export const metadata = {
   },
 };
 
+// Google Tag Manager container (GA4 runs through it). The `gtm.js` event is
+// what fires GTM's "All Pages" / page-view triggers.
+const GTM_ID = "GTM-5PF9RWZR";
+const gtmInit = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`;
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${poppins.variable} antialiased`}>
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: gtmInit }} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>
