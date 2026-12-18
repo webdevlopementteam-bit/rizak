@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { certifications, company, categories, series } from "@/lib/catalogue";
+import { cities } from "@/lib/cities";
 
 const columns = [
   {
@@ -55,6 +56,7 @@ export default function Footer() {
             <h2 className="mt-3 text-2xl leading-snug font-medium text-white sm:text-[2rem]">
               Planning a new office? <span className="text-[#d9b77a]">Let’s talk.</span>
             </h2>
+            <p className="mt-2 text-[15px] text-white/80">Share your floor plan and we will send a factory quote within a day.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -132,6 +134,23 @@ export default function Footer() {
                 {company.email}
               </a>
             </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* We supply — city pages */}
+      <div className="relative border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
+          <h3 className="shrink-0 text-[13px] font-medium tracking-[0.18em] text-white uppercase">We supply</h3>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+            {cities.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/${c.slug}/`} className="group inline-flex items-center gap-2 transition hover:text-white">
+                  <span className="h-px w-0 bg-[#d9b77a] transition-all duration-300 group-hover:w-3" />
+                  {c.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

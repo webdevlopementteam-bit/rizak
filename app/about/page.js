@@ -4,7 +4,8 @@ import { Eyebrow, PageHero } from "@/components/ui";
 import { certifications, clientLogos, clients, company, machinery, profile, series } from "@/lib/catalogue";
 
 export const metadata = {
-  title: "About Our Factory & Manufacturing Process | Rizak Industries",
+  alternates: { canonical: "/about/" },
+  title: "About Our Factory & Manufacturing Process",
   description:
     "Rizak Industries (Kakoo Metal) is an ISO 9001, Greenguard & BIFMA certified modular office furniture manufacturer with its factory in Mundka, New Delhi.",
 };

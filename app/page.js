@@ -6,6 +6,24 @@ import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import { certificateFiles, certificateScope, certifications, clientLogos, company, frameSeries, machinery, series } from "@/lib/catalogue";
 
+export const metadata = {
+  title: { absolute: "Custom Modular Office Furniture Manufacturer in India" },
+  description:
+    "Rizak Industries makes custom modular office furniture in its Mundka, Delhi factory. Workstations, conference tables, executive desks and school furniture.",
+  keywords: ["custom modular office furniture manufacturer in India"],
+  alternates: { canonical: "/" },
+};
+
+// "What we make" list — the linked phrase is the anchor text from the SEO brief
+const makes = [
+  { anchor: "Modular office workstations", rest: ", from single desks to long benching runs", href: "/collections/workstations/" },
+  { anchor: "Conference tables", rest: " for meeting rooms and boardrooms", href: "/collections/conference/" },
+  { anchor: "Executive cabins", rest: " with matching storage", href: "/collections/executive/" },
+  { anchor: "Classroom furniture", rest: " for schools and institutes", href: "/collections/education/" },
+  { anchor: "Computer lab and library furniture", rest: "", href: "/collections/computer/" },
+  { anchor: "Metal table leg frames", rest: " in 18 families", href: "/collections/metal-leg-frames/" },
+];
+
 const slides = [
   {
     title: "Office Workstations",
@@ -127,7 +145,58 @@ function SectionTitle({ eyebrow, title, sub }) {
 export default function Home() {
   return (
     <>
-      <HeroSlider slides={slides} video="/video-banner.mp4" poster="/catalogue/slide-lifestyle-1.webp" />
+      <HeroSlider
+        title="Custom Modular Office Furniture Manufacturer in India"
+        tagline="Rizak Industries builds office furniture to your layout, size and finish, from our own factory in Mundka, New Delhi."
+        slides={slides}
+        video="/video-banner.mp4"
+        poster="/catalogue/slide-lifestyle-1.webp"
+      />
+
+      {/* MADE AROUND YOUR FLOOR PLAN + WHAT WE MAKE */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <Reveal>
+            <p className="flex items-center gap-3 text-[13px] font-semibold tracking-[0.12em] text-[#1f5c6b] uppercase">
+              <span className="h-0.5 w-10 bg-[#1f5c6b]" />
+              Made to your drawing
+            </p>
+            <h2 className="mt-4 text-3xl leading-tight font-medium tracking-tight text-[#2b2b2b] sm:text-[2.6rem]">
+              Office furniture made around <span className="text-[#1f5c6b]">your floor plan</span>
+            </h2>
+            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[#555] sm:text-[16px]">
+              <p>
+                Every office has its own shape, headcount and budget, so a catalogue desk rarely fits as it comes. Rizak Industries is a custom modular office furniture manufacturer in India that builds desks, cabins and tables to your drawing. You tell us the layout, the sizes and the finish. We cut the metal and the wood ourselves at our factory in Mundka, New Delhi, and our team installs everything at your site.
+              </p>
+              <p>
+                Because the metal frames and the wooden tops are made under one roof, they match when they meet on site. That saves your team from last-minute fixes and leaves a cleaner finish.
+              </p>
+              {/* The brief adds "Furnishing a large floor? See how we handle bulk orders." here,
+                  linked to /bulk-office-workstations-supplier/ — add it once that page exists. */}
+            </div>
+          </Reveal>
+
+          <Reveal delay={120} className="rounded-2xl border border-[#ebe7df] bg-[#f7f5f1] p-6 sm:p-8">
+            <h2 className="text-xl font-medium text-[#2b2b2b] sm:text-2xl">What we make</h2>
+            <span className="mt-3 block h-px w-10 bg-[#d9b77a]" />
+            <ul className="mt-5 divide-y divide-[#e6e0d5]">
+              {makes.map((m) => (
+                <li key={m.href} className="flex items-center justify-between gap-4 py-3.5 text-[14.5px] text-[#555]">
+                  <span>
+                    <Link href={m.href} className="font-medium text-[#1c1f22] underline decoration-[#d9b77a] decoration-1 underline-offset-4 transition hover:text-[#1f5c6b]">
+                      {m.anchor}
+                    </Link>
+                    {m.rest}
+                  </span>
+                  <svg viewBox="0 0 20 20" className="size-4 shrink-0 text-[#b08a52]" fill="none" aria-hidden="true">
+                    <path d="M3 10h14m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
 
       {/* WHY CHOOSE US */}
       <section className="relative overflow-hidden bg-[#f4f4f3] py-14 sm:py-16">
@@ -328,7 +397,11 @@ export default function Home() {
               Industries
             </h2>
             <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-[#555] sm:text-[17px]">
-              An ISO, Greenguard &amp; BIFMA certified manufacturer of modular office furniture, working from our {company.factoryArea} factory in Mundka, New Delhi since {company.since}.
+              Rizak Industries started in {company.since} in Mundka, New Delhi. Today we are a factory-direct partner for offices, banks, institutes and schools, with {series.length} product series and{" "}
+              <Link href="/certifications/" className="font-medium text-[#1f5c6b] underline decoration-[#d9b77a] decoration-1 underline-offset-4 hover:text-[#174652]">
+                ISO, Greenguard and BIFMA certifications
+              </Link>
+              . If you want a custom modular office furniture manufacturer in India that looks after design advice, fabrication and installation in one team, that is what we do every day.
             </p>
 
             <div className="mt-9 grid max-w-xl grid-cols-2 gap-3 sm:gap-4">

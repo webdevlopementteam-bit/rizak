@@ -16,8 +16,9 @@ export async function generateMetadata({ params }) {
   const s = getSeries(slug);
   if (!s) return {};
   return {
-    title: `${s.name} Modular Series | Rizak Industries`,
+    title: `${s.name} Modular Series`,
     description: s.blurb,
+    alternates: { canonical: `/products/${s.slug}/` },
     openGraph: { images: [s.hero] },
   };
 }

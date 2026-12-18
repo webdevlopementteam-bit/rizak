@@ -7,6 +7,7 @@ import { Eyebrow, PageHero } from "@/components/ui";
 import { categories, series } from "@/lib/catalogue";
 
 export const metadata = {
+  alternates: { canonical: "/products/" },
   title: "Modular Furniture Series & Workstations",
   description:
     "Explore the complete Rizak Industries catalogue — 18+ modular metal leg frame series, executive desks, conference tables, classroom and computer furniture.",

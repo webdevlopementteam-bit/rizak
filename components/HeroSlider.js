@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 
 const INTERVAL = 6000;
 
-export default function HeroSlider({ slides, video, poster }) {
+export default function HeroSlider({ title, tagline, slides, video, poster }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const go = useCallback((d) => setActive((i) => (i + d + slides.length) % slides.length), [slides.length]);
@@ -42,6 +42,12 @@ export default function HeroSlider({ slides, video, poster }) {
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
 
       <div className="relative mx-auto h-full max-w-6xl px-5">
+        {/* Page H1 — the rotating slide headings below stay as they are */}
+        <h1 className="absolute top-24 right-5 left-5 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#d9b77a] uppercase sm:top-32 sm:right-auto sm:text-[12px]">
+          <span className="hidden h-px w-8 shrink-0 bg-[#d9b77a] sm:block" />
+          {title}
+        </h1>
+
         <ol className="absolute top-40 left-5 space-y-1 sm:top-44">
           {slides.map((sl, i) => (
             <li key={sl.title}>
@@ -73,9 +79,10 @@ export default function HeroSlider({ slides, video, poster }) {
         </ol>
 
         <div className="absolute right-5 bottom-14 left-5 sm:left-auto sm:w-[420px]">
-          <h1 key={s.heading} className="animate-[fadeUp_0.8s_ease-out] text-3xl leading-tight font-medium sm:text-[2.2rem]">
+          <p key={s.heading} className="animate-[fadeUp_0.8s_ease-out] text-3xl leading-tight font-medium sm:text-[2.2rem]">
             {s.heading}
-          </h1>
+          </p>
+          <p className="mt-3 border-l-2 border-[#d9b77a] pl-3 text-[13.5px] leading-relaxed font-medium text-white">{tagline}</p>
           <p key={s.text} className="mt-4 animate-[fadeUp_1s_ease-out] text-[14px] leading-relaxed text-white/85">
             {s.text}
           </p>

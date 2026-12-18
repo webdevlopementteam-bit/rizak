@@ -4,7 +4,8 @@ import { Eyebrow, PageHero } from "@/components/ui";
 import { company, series } from "@/lib/catalogue";
 
 export const metadata = {
-  title: "Contact Factory & Request Project Quotation | Rizak Industries",
+  alternates: { canonical: "/contact/" },
+  title: "Contact Factory & Request Project Quotation",
   description: `Contact Rizak Industries (Kakoo Metal). Request an OEM quote, schedule a factory visit, or discuss floor plans. Factory at ${company.address}.`,
 };
 

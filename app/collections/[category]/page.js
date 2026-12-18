@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
 import Reveal from "@/components/Reveal";
 import SeriesCard from "@/components/SeriesCard";
-import { ButtonLink, Eyebrow, TextLink } from "@/components/ui";
+import { ButtonLink, CopySection, Eyebrow, TextLink } from "@/components/ui";
 import { categories, company, getCategory, series } from "@/lib/catalogue";
 
 export function generateStaticParams() {
@@ -16,8 +16,10 @@ export async function generateMetadata({ params }) {
   const c = getCategory(category);
   if (!c) return {};
   return {
-    title: `${c.label} | Rizak Industries`,
-    description: c.intro,
+    title: { absolute: c.metaTitle },
+    description: c.metaDescription,
+    keywords: c.keywords,
+    alternates: { canonical: `/collections/${c.id}/` },
     openGraph: { images: [c.image] },
   };
 }
@@ -45,14 +47,15 @@ export default async function CollectionPage({ params }) {
             <span>/</span>
             <span className="text-white">{c.label}</span>
           </nav>
-          <h1 className="mt-6 max-w-3xl text-4xl leading-[1.1] font-medium tracking-tight sm:text-5xl lg:text-[3.6rem]">{c.heading}</h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">{c.intro}</p>
+          <h1 className="mt-6 max-w-4xl text-4xl leading-[1.1] font-medium tracking-tight sm:text-5xl lg:text-[3.4rem]">{c.h1}</h1>
+          <p className="mt-4 text-lg font-medium text-[#d9b77a] sm:text-xl">{c.heading}</p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-[17px]">{c.intro}</p>
 
           <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/20 pt-6">
             {[
               { label: items.length === 1 ? "Collection" : "Series", value: String(items.length).padStart(2, "0") },
               { label: "Designs shown", value: views },
-              { label: "Made in", value: "New Delhi" },
+              { label: "Supply", value: "Pan India" },
             ].map((s) => (
               <div key={s.label}>
                 <dt className="text-[11px] tracking-[0.2em] text-[#d9b77a] uppercase">{s.label}</dt>
@@ -91,12 +94,14 @@ export default async function CollectionPage({ params }) {
           {c.highlights.map((h, i) => (
             <Reveal key={h.title} delay={i * 70} className="bg-white p-6">
               <p className="text-[13px] font-semibold text-[#b08a52]">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="mt-2 text-[17px] font-medium text-[#1c1f22]">{h.title}</h2>
+              <h3 className="mt-2 text-[17px] font-medium text-[#1c1f22]">{h.title}</h3>
               <p className="mt-1 text-[14px] leading-relaxed text-[#666]">{h.text}</p>
             </Reveal>
           ))}
         </div>
       </section>
+
+      {c.before && <CopySection {...c.before} />}
 
       {single ? (
         /* PHOTO COLLECTION */
@@ -153,6 +158,8 @@ export default async function CollectionPage({ params }) {
           </section>
         </>
       )}
+
+      {c.after && <CopySection {...c.after} tinted />}
 
       {/* QUOTE BAND */}
       <section className="bg-[#1c1f22] text-white">

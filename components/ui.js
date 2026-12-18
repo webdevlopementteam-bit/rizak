@@ -47,6 +47,63 @@ export function TextLink({ href, children, className = "" }) {
   );
 }
 
+// Renders copy with inline [anchor](/path/) links, as written in the SEO brief.
+const linkPattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+export function RichText({ text, linkClassName = "font-medium text-[#1f5c6b] underline decoration-[#d9b77a] decoration-1 underline-offset-4 transition hover:text-[#174652]" }) {
+  const parts = [];
+  let last = 0;
+  for (const m of text.matchAll(linkPattern)) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <Link key={m.index} href={m[2]} className={linkClassName}>
+        {m[1]}
+      </Link>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+// Two-column copy block used for the SEO sections: heading on the left, text on the right.
+export function CopySection({ eyebrow, title, body = [], points = [], link, tinted = false }) {
+  return (
+    <section className={tinted ? "bg-[#f7f5f1]" : ""}>
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <h2 className="mt-4 text-3xl leading-tight font-medium tracking-tight text-[#1c1f22] sm:text-[2.4rem]">{title}</h2>
+        </div>
+        <div className="space-y-5 text-[15px] leading-relaxed text-[#555] sm:text-[16px] lg:pt-9">
+          {body.map((p) => (
+            <p key={p}>
+              <RichText text={p} />
+            </p>
+          ))}
+          {points.length > 0 && (
+            <ul className="space-y-3">
+              {points.map((pt) => (
+                <li key={pt.lead} className="flex gap-3">
+                  <span className="mt-2.5 h-px w-4 shrink-0 bg-[#d9b77a]" />
+                  <span>
+                    <strong className="font-semibold text-[#1c1f22]">{pt.lead}</strong> <RichText text={pt.text} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {link && (
+            <p className="border-t border-[#e8e3da] pt-5 text-[#1c1f22]">
+              <RichText text={link} />
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Arrow({ className = "" }) {
   return (
     <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
