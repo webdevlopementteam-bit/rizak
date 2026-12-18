@@ -13,6 +13,7 @@ const poppins = Poppins({
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "_gSUq69JPPMbpIE7wJInwQblHsDGYQv1Y03swOGsf6s" },
   title: {
     default: `${company.name} — Modular Office Furniture & Metal Leg Frames | ${company.brand}`,
     template: `%s | ${company.name}`,
